@@ -178,7 +178,7 @@
     window.scrollTo({ top:0, behavior:'instant' })
     startIntro()
   })
-  if (location.hash || reduce.matches) finishIntro(true)
+  if (reduce.matches) finishIntro(true)
   else startIntro()
 
   function changeSlide(step) {
