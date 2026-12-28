@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071c14">
+  <title>Bombay Jewellers — Fine Indian Jewellery</title>
+  <meta name="description" content="Discover Bombay Jewellers. Explore polki, emerald, ruby and diamond jewellery, find your bridal pieces and create a personal selection.">
+  <link rel="icon" href="./assets/lotus.svg">
+  <link rel="preload" as="image" href="./assets/hero.webp" fetchpriority="high">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./motion.css">
+  <link rel="stylesheet" href="./gallery.css">
+  <link rel="stylesheet" href="./atelier.css">
+  <script src="./gallery.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./studio.js" defer></script>
+  <script src="./assets/atelier-art.js" defer fetchpriority="low"></script>
+  <script src="./atelier.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"/><path d="m16.1 16.1 5.1 5.1"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.7 5.4a5.5 5.5 0 0 0-7.8 0l-.9.9-.9-.9a5.5 5.5 0 0 0-7.8 7.8L12 21.6l8.7-8.4a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M4 7.5h16L21.1 22H2.9L4 7.5Z"/><path d="M8.2 9.1V5.8a3.8 3.8 0 0 1 7.6 0v3.3"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 32 20"><path d="M1 10h29m-8-8 8 8-8 8"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h13"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 6"/></symbol>
+    <symbol id="i-look" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 32 42"><path stroke="none" fill="currentColor" d="M16 0C17 15 20 20 32 21c-12 1-15 5-16 21C15 26 12 22 0 21 12 20 15 15 16 0Z"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6M15 5h6v14h-6"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></symbol>
+    <symbol id="i-stars" viewBox="0 0 24 24"><path d="M9 4c1 7 2 8 8 9-6 1-7 2-8 9-1-7-2-8-8-9 6-1 7-2 8-9Zm9-3q.6 5.3 5 6-4.4.7-5 6-.6-5.3-5-6 4.4-.7 5-6Z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M2 8h20v5H2zm2 5v9h16v-9M12 8v14M12 8C2 8 4 2 7 2q3 0 5 6Zm0 0c10 0 8-6 5-6q-3 0-5 6Z"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 7h18l-4-4M21 17H3l4 4"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.2 10a9 9 0 1 1 .8 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 2v13l5-5m-5 5-5-5M3 16v5h18v-5"/></symbol>
+  </svg>
+  <div id="opening" aria-hidden="true">
+    <div class="seal">
+      <svg class="medallion" viewBox="-82 -82 164 164">
+        <g class="orbit" stroke-width=".65">
+          <circle r="68" stroke-opacity=".4"/>
+          <circle r="75" stroke-dasharray=".1 5.79" stroke-width="1.5" opacity=".75"/>
+          <circle r="68" pathLength="1" stroke-dasharray=".15 .35" stroke-width="1.3"/>
+          <use href="#i-star" x="-7" y="-78" width="14" height="20"/>
+          <use href="#i-star" x="-7" y="58" width="14" height="20"/>
+        </g>
+        <g transform="translate(-43 -43) scale(1.34375)" stroke-width="1.1" class="bloom">
+          <path pathLength="1" d="M32 53C18 45 17 28 32 9c15 19 14 36 0 44Z"/>
+          <path pathLength="1" d="M32 53C15 50 9 36 12 18c7 3 10 6 12 10M32 53C49 50 55 36 52 18c-7 3-10 6-12 10"/>
+          <path pathLength="1" d="M32 53C15 55 5 46 2 30q18 3 30 23Zm0 0c17 2 27-7 30-23Q44 33 32 53Z"/>
+          <path pathLength="1" d="M32 53Q21 37 32 22q11 15 0 31ZM10 49q5 11 22 4 17 7 22-4"/>
+          <use href="#i-star" x="28" y="0" width="8" height="11"/>
+          <use href="#i-star" x="28" y="53" width="8" height="11"/>
+        </g>
+      </svg>
+      <span>Bombay</span><small>Jewellers</small>
+    </div>
+    <span class="skip-intro">Skip intro <svg><use href="#i-arrow"/></svg></span>
+  </div>
+  <a href="#jewellery" class="skip">Skip to jewellery</a>
+  <header id="masthead">
+    <div class="bar">
+      <button class="icon mobile-menu" data-panel="menu" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+      <a class="brand" href="#home" aria-label="Bombay Jewellers home">
+        <img src="./assets/lotus.svg" width="54" height="54" alt="">
+        <span>Bombay<small>Jewellers</small></span>
+      </a>
+      <nav class="navigation" aria-label="Main">
+        <div class="dropdown">
+          <button class="nav-item" aria-expanded="false" aria-controls="types">Jewellery <svg><use href="#i-down"/></svg></button>
+          <div class="menu" id="types">
+            <button data-catalogue="all">All Jewellery</button>
+            <button data-catalogue="necklace">Necklaces</button>
+            <button data-catalogue="earrings">Earrings</button>
+            <button data-catalogue="ring">Rings</button>
+            <button data-catalogue="bangle">Bangles</button>
+            <button data-catalogue="bracelet">Bracelets</button>
+            <a href="#charms">Charm Atelier <svg><use href="#i-stars"/></svg></a>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button class="nav-item" aria-expanded="false" aria-controls="edits">Collections <svg><use href="#i-down"/></svg></button>
+          <div class="menu" id="edits">
+            <button data-catalogue="sona"><i class="stone coin"></i>The Gold Edit</button>
+            <button data-catalogue="polki"><i class="stone green"></i>The Heritage Edit</button>
+            <button data-catalogue="crimson"><i class="stone red"></i>The Ruby Edit</button>
+            <button data-catalogue="moonlight"><i class="stone blue"></i>The Diamond Edit</button>
+            <button data-catalogue="mogra"><i class="stone pearl"></i>The Pearl Edit</button>
+            <button data-catalogue="leher"><i class="stone satin"></i>Everyday Gold</button>
+          </div>
+        </div>
+        <a class="nav-item necklace-link" href="#necklaces">Necklaces</a>
+        <button class="nav-item" data-catalogue="bridal">Bridal</button>
+        <a class="nav-item studio-link" href="#studio">Ring Studio <svg><use href="#i-star"/></svg></a>
+        <button class="nav-item" data-panel="bespoke">Bespoke</button>
+        <a class="nav-item" href="#story">Our Story</a>
+      </nav>
+      <div class="tools">
+        <button class="icon" data-panel="search" aria-label="Search jewellery"><svg><use href="#i-search"/></svg></button>
+        <button class="icon" data-panel="wishlist" aria-label="Wishlist"><svg><use href="#i-heart"/></svg><span class="badge" hidden></span></button>
+        <button class="icon" data-panel="bag" aria-label="Shopping bag"><svg><use href="#i-bag"/></svg><span class="badge" hidden></span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home" data-index="0" aria-roledescription="carousel" aria-label="Featured collections">
+      <div class="scene active" data-scene="0">
+        <img src="./assets/hero.webp" alt="An emerald and polki necklace with matching gold jhumkas" fetchpriority="high" width="1774" height="887">
+      </div>
+      <div class="scene" data-scene="1" inert>
+        <img src="./assets/ruby.webp" alt="A cushion-cut ruby ring and a gold kada against crimson silk" fetchpriority="low" width="1774" height="887">
+      </div>
+      <div class="scene" data-scene="2" inert>
+        <img src="./assets/diamond.webp" alt="Pear-cut diamond necklace and earrings on midnight blue satin" fetchpriority="low" width="1774" height="887">
+      </div>
+      <div class="wash"></div>
+      <div class="aura" aria-hidden="true"></div>
+      <div class="dust" aria-hidden="true"></div>
+      <div class="hero-copy" aria-live="polite" aria-atomic="true">
+        <p class="eyebrow"><span class="filigree"></span><span id="edit-name">The Heritage Edit</span></p>
+        <h1><span id="line-one">Poetry</span> <em id="line-two">in Gold</em></h1>
+        <p class="intro" id="intro">Handcrafted polki, emeralds and pearls. A tribute to the timeless art of Indian jewellery.</p>
+        <div class="hero-actions">
+          <button class="primary" id="explore" data-catalogue="polki">Explore Collection <svg><use href="#i-arrow"/></svg></button>
+          <a class="atelier-link" href="#charms"><svg><use href="#i-stars"/></svg>Charm Atelier</a>
+        </div>
+      </div>
+      <div class="hero-base">
+        <div class="pager">
+          <button class="round" data-step="-1" aria-label="Previous collection"><svg class="reverse"><use href="#i-arrow"/></svg></button>
+          <button class="round" data-step="1" aria-label="Next collection"><svg><use href="#i-arrow"/></svg></button>
+          <div class="count" aria-hidden="true"><span id="current">01</span><span class="track"><i></i></span><span>03</span></div>
+          <button id="autoplay" aria-label="Pause slideshow" title="Pause slideshow">
+            <svg viewBox="0 0 36 36" aria-hidden="true">
+              <circle r="16" cx="18" cy="18" stroke-opacity=".3"/>
+              <circle class="timer" r="16" cx="18" cy="18" pathLength="1" transform="rotate(-90 18 18)"/>
+              <path class="pause" d="M15 13v10m6-10v10"/>
+              <path class="play" d="M15 12.5v11l9-5.5Z"/>
+            </svg>
+          </button>
+        </div>
+        <a href="#necklaces" class="scroll">Scroll to explore<span></span></a>
+        <button class="shop-look" data-panel="look"><svg><use href="#i-look"/></svg> Shop the look</button>
+      </div>
+    </section>
+    <section id="necklaces" class="necklaces" aria-label="Necklace gallery">
+      <div class="gallery-frame">
+        <div class="portrait" aria-label="Try a necklace on the model" role="group">
+          <img class="base-portrait" src="./assets/gallery/portrait.webp" width="1254" height="1254" alt="Model in an embroidered green blouse" loading="lazy">
+          <div id="designs" aria-hidden="true"></div>
+          <div class="compare-layer" hidden>
+            <img id="compare-photo" alt="" width="1254" height="1254">
+          </div>
+          <div id="split" hidden>
+            <div class="divider"><svg><use href="#i-split"/></svg></div>
+            <input type="range" min="0" max="100" value="50" aria-label="Move comparison divider">
+            <div class="split-labels"><span id="left-name"></span><span id="right-name"></span></div>
+          </div>
+          <button class="compare" aria-pressed="false"><svg><use href="#i-compare"/></svg><span>Compare</span></button>
+          <div class="lens" hidden aria-hidden="true"><img alt=""></div>
+          <button class="inspect" aria-pressed="false" aria-label="Magnify necklace" title="Magnify necklace">
+            <svg viewBox="0 0 24 24"><use href="#i-search"/><path d="M7 10.6h7m-3.5-3.5v7"/></svg>
+            <svg><use href="#i-close"/></svg>
+          </button>
+          <div class="photo-nav">
+            <button class="round" data-neck-step="-1" aria-label="Previous necklace"><svg class="reverse"><use href="#i-arrow"/></svg></button>
+            <button class="round" data-neck-step="1" aria-label="Next necklace"><svg><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+        <div class="gallery-copy">
+          <div class="gallery-heading">
+            <p class="eyebrow"><span class="filigree"></span>The Necklace Edit</p>
+            <span class="edition-index"><b id="neck-index">01</b> / <span id="neck-total"></span></span>
+          </div>
+          <div class="neck-info" aria-live="polite" aria-atomic="true">
+            <h2 id="neck-name"></h2>
+            <p id="neck-description"></p>
+          </div>
+          <div id="neck-choices" role="group" aria-label="Choose a necklace"></div>
+          <div class="neck-actions">
+            <button class="primary" id="view-neck">View piece <svg><use href="#i-arrow"/></svg></button>
+            <button class="icon save" id="save-neck"><svg><use href="#i-heart"/></svg></button>
+            <button id="style-set" class="text-link">Style a set <svg><use href="#i-plus"/></svg></button>
+          </div>
+          <div class="gallery-guide">
+            <span id="guide"><svg><use href="#i-down"/></svg>Scroll or swipe to change</span>
+            <button data-catalogue="all">All jewellery <svg><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="jewellery" class="catalogue" aria-labelledby="catalogue-title">
+      <div class="ornament"><svg><use href="#i-star"/></svg></div>
+      <h2 id="catalogue-title">Fine <em>Jewellery</em></h2>
+      <div id="filters" aria-label="Filter jewellery" role="group"></div>
+      <div class="grid" id="pieces"></div>
+      <div id="after-grid"></div>
+    </section>
+    <section id="charms" class="atelier" aria-labelledby="atelier-title">
+      <div class="velvet">
+        <div class="bracelet" role="group" aria-label="Your bracelet, from left to right">
+          <img id="chain" alt="" width="1254" height="1254" draggable="false">
+          <button class="pendant" data-slot="0"></button>
+          <button class="pendant" data-slot="1"></button>
+          <button class="pendant" data-slot="2"></button>
+        </div>
+        <div class="velvet-tools">
+          <button id="surprise"><svg><use href="#i-stars"/></svg> Surprise me</button>
+          <button id="undo-design"><svg><use href="#i-reset"/></svg> Reset</button>
+        </div>
+        <span class="drag-hint"><svg><use href="#i-swap"/></svg>Drag charms to swap places</span>
+      </div>
+      <div class="atelier-copy">
+        <p class="eyebrow"><span class="filigree"></span>The Charm Atelier</p>
+        <h2 id="atelier-title">Wear your <em>story</em></h2>
+        <p class="atelier-intro">Design a gold bracelet with three charms. Choose a position, then pick the charm that belongs there.</p>
+        <div id="positions" role="group" aria-label="Position on bracelet">
+          <button data-slot="0">Left</button>
+          <button data-slot="1">Centre</button>
+          <button data-slot="2">Right</button>
+        </div>
+        <div id="charm-options" role="group" aria-label="Choose a charm"></div>
+        <div class="charm-caption">
+          <p id="charm-meaning" aria-live="polite"></p>
+          <label id="letter-field" hidden>Engrave a letter <input id="initial" type="text" maxlength="1" value="A" autocomplete="off" autocapitalize="characters" aria-label="Engraved initial, A to Z"></label>
+        </div>
+        <div class="atelier-actions">
+          <button class="primary" id="make-card"><svg><use href="#i-gift"/></svg>Make a gift note</button>
+          <button class="text-link" id="ask-bracelet">Enquire <svg><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="studio" class="studio" aria-labelledby="studio-title">
+      <div class="studio-copy">
+        <p class="eyebrow"><span class="filigree"></span>Ring Studio</p>
+        <h2 id="studio-title">Make it <em>yours</em></h2>
+        <p>Choose a centre stone and a shade of gold for your own take on our halo ring.</p>
+      </div>
+      <div class="showcase">
+        <div class="engraving" aria-hidden="true">
+          <svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg>
+        </div>
+        <div class="plinth"></div>
+        <div class="model">
+          <img class="still" src="./assets/rings/emerald-yellow.webp" width="760" height="760" alt="Emerald halo ring in yellow gold" loading="lazy">
+          <canvas id="ring" width="760" height="760" tabindex="0" role="slider" aria-label="Ring rotation" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-describedby="turn-guide"></canvas>
+        </div>
+        <div class="turn">
+          <button class="round" data-turn="-1" aria-label="Turn ring left"><svg class="reverse"><use href="#i-arrow"/></svg></button>
+          <span id="turn-guide">Drag to rotate</span>
+          <button class="round" data-turn="1" aria-label="Turn ring right"><svg><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="palette">
+        <div class="swatches" role="group" aria-label="Centre stone">
+          <button data-gem="emerald" aria-pressed="true"><i></i>Emerald</button>
+          <button data-gem="ruby" aria-pressed="false"><i></i>Ruby</button>
+          <button data-gem="diamond" aria-pressed="false"><i></i>Diamond</button>
+        </div>
+        <div class="swatches" role="group" aria-label="Metal">
+          <button data-metal="yellow" aria-pressed="true"><i></i>Yellow gold</button>
+          <button data-metal="rose" aria-pressed="false"><i></i>Rose gold</button>
+          <button data-metal="white" aria-pressed="false"><i></i>White gold</button>
+        </div>
+        <button class="primary" id="ring-enquiry">Enquire about this ring <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+    <section id="story" class="story">
+      <div class="craft-photo"><img src="./assets/craft.webp" loading="lazy" width="1536" height="1024" alt="A jeweller setting an emerald in a gold jhumka by hand"></div>
+      <div class="story-copy">
+        <p class="eyebrow"><span class="filigree"></span>Our Story</p>
+        <h2>From our hands<br><em>to yours</em></h2>
+        <p>Our story begins in Bombay, with the gentle sway of a jhumka and the flash of colour in a grandmother’s ring. These are the details we return to at the workbench.</p>
+        <p>At Bombay Jewellers, we draw on traditional Indian settings to create pieces as personal as the memories they hold.</p>
+        <button class="text-link" data-panel="bespoke">Create a bespoke piece <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-main">
+      <a class="brand" href="#home" aria-label="Bombay Jewellers home">
+        <img src="./assets/lotus.svg" width="54" height="54" alt="">
+        <span>Bombay<small>Jewellers</small></span>
+      </a>
+      <nav aria-label="Footer">
+        <button data-catalogue="all">All Jewellery</button>
+        <button data-catalogue="bridal">Bridal</button>
+        <a href="#necklaces">Necklaces</a>
+        <a href="#charms">Charm Atelier</a>
+        <a href="#studio">Ring Studio</a>
+        <button data-panel="bespoke">Bespoke</button>
+        <button data-panel="wishlist">Wishlist</button>
+        <button data-panel="bag">Enquiry Bag</button>
+      </nav>
+      <a href="#home" class="round" aria-label="Back to top"><svg class="up"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="fineprint"><span>© <span id="year"></span> Bombay Jewellers</span><button id="replay">Replay intro <svg><use href="#i-star"/></svg></button></div>
+  </footer>
+  <dialog class="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <button class="icon" id="back" aria-label="Go back"><svg class="reverse"><use href="#i-arrow"/></svg></button>
+      <h2 id="drawer-title"></h2>
+      <button class="icon" id="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="panel"></div>
+    <div id="product-action" hidden></div>
+  </dialog>
+  <dialog class="gift-note" aria-labelledby="gift-title">
+    <button class="icon" id="close-note" aria-label="Close gift note"><svg><use href="#i-close"/></svg></button>
+    <div class="stationery">
+      <div class="card-print">
+        <canvas id="gift-print" width="1080" height="1350" role="img" aria-label="Your personalised bracelet card"></canvas>
+        <div class="cover" aria-hidden="true"><img src="./assets/lotus.svg" alt=""></div>
+      </div>
+    </div>
+    <div class="note-fields">
+      <p class="eyebrow"><span class="filigree"></span>A little keepsake</p>
+      <h2 id="gift-title">Write a <em>note</em></h2>
+      <div class="note-names">
+        <label>To<input id="gift-to" maxlength="22" placeholder="Their name" autocomplete="off"></label>
+        <label>From<input id="gift-from" maxlength="22" placeholder="Your name" autocomplete="off"></label>
+      </div>
+      <label>Your message<textarea id="gift-message" maxlength="95" rows="3" placeholder="A little reminder of how much you mean to me."></textarea></label>
+      <a id="save-note" class="primary" download="Bombay-Jewellers-Keepsake.png"><svg><use href="#i-download"/></svg>Save as image</a>
+      <button id="share-note" class="text-link" hidden>Share note <svg><use href="#i-up-right"/></svg></button>
+      <p id="note-status" role="status">Your note stays on this device until you share it.</p>
+    </div>
+  </dialog>
+  <div class="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

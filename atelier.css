@@ -1,0 +1,264 @@
+/* Entry points */
+.hero-actions { display:flex; align-items:center; gap:clamp(22px,2.2vw,42px); pointer-events:auto }
+.hero-copy.enter .hero-actions { animation-delay:.24s }
+.hero-actions .primary { white-space:nowrap }
+.atelier-link, .velvet-tools button, .drag-hint {
+  display:inline-flex; align-items:center; gap:10px; min-height:42px;
+  text-transform:uppercase; letter-spacing:.13em; font-size:clamp(10px,.79vw,15px);
+  font-weight:550; white-space:nowrap; color:#fff9ed;
+}
+.atelier-link { border-bottom:1px solid #edcf92a6; transition:color .3s }
+.atelier-link svg, #surprise svg { color:var(--gold); width:21px; height:21px; animation:twinkle 3.5s ease-in-out infinite }
+.atelier-link:hover { color:var(--gold) }
+@media (min-width:761px) and (min-aspect-ratio:10/11) {
+  .atelier-link { background:#0819129c; backdrop-filter:blur(9px); padding-inline:clamp(10px,1.4vw,26px); border:1px solid #edcf9291; align-self:stretch; transition:background .25s,color .25s }
+  .atelier-link:hover { background:#0a2119 }
+}
+#types a { display:flex; align-items:center; gap:14px; color:var(--brass); margin-top:7px; border-top:1px solid var(--line); padding:16px 28px 11px }
+#types a:hover { background:#ebddc760 }
+#types a svg { width:18px; height:18px }
+.footer-main nav { gap:clamp(12px,1.75vw,40px) }
+
+/* The three attachment points are measured on the square photograph. */
+.atelier {
+  display:grid; grid-template-columns:52% minmax(0,1fr);
+  min-height:min(62vw,100svh - var(--bar));
+  background:linear-gradient(132deg,#ebdfc8,#fbf6eb 52%,#f6ecda);
+  border-top:1px solid var(--line);
+}
+.velvet {
+  container-type:size; isolation:isolate; position:relative;
+  overflow:hidden; background:#021b12; color:var(--cream);
+}
+.bracelet {
+  width:clamp(100cqw,100cqh,114cqw); aspect-ratio:1;
+  position:absolute; left:50%; top:50%; translate:-50% -50%;
+  user-select:none; -webkit-user-select:none;
+}
+#chain { width:100%; pointer-events:none; mask-image:linear-gradient(transparent,black 14%,black 84%,transparent) }
+.pendant {
+  container-type:inline-size; position:absolute; aspect-ratio:1;
+  translate:-50% 0; touch-action:none; cursor:grab; border-radius:48%;
+  transition:transform .4s var(--ease);
+}
+.pendant.dragging { transition:none; cursor:grabbing; z-index:2 }
+.hanger {
+  display:block; position:absolute; inset:0; transform-origin:50% var(--pivot);
+  pointer-events:none; filter:drop-shadow(0 7cqw 5cqw #0009);
+}
+.hanger img { width:100% }
+.letter {
+  position:absolute; top:56.5%; left:50%; translate:-50% -50%;
+  font:italic 600 39cqw/1 var(--display); color:#814415; text-shadow:0 .6cqw .4cqw #fff7bc;
+}
+.hanger svg {
+  position:absolute; color:#fff8ed; width:16%; height:21%; top:27%; left:21%;
+  filter:drop-shadow(0 0 1.6cqw #ffdc84); opacity:0;
+}
+[data-charm=pearl] .hanger svg { left:39%; top:48% }
+[data-charm=emerald] .hanger svg { left:65%; top:40% }
+[data-charm=initial] .hanger svg { left:70%; top:28% }
+.in-view .hanger svg { animation:flash-jewel 5s var(--delay) ease-in-out infinite }
+@keyframes flash-jewel {
+  0%,22%,100% { opacity:0; transform:scale(.3) rotate(-20deg) }
+  10% { opacity:1; transform:scale(1.17) rotate(25deg) }
+}
+.pendant::after {
+  content:''; position:absolute; top:108%; left:50%; width:8px; height:8px;
+  transform:translateX(-50%) rotate(45deg) scale(.4);
+  box-shadow:0 0 0 4px #153329,0 0 0 5px #edcf928a;
+  background:var(--gold); opacity:0; transition:opacity .3s,transform .3s;
+}
+.pendant[aria-pressed=true]::after { opacity:1; transform:translateX(-50%) rotate(45deg) scale(1) }
+.pendant.dragging::after { opacity:0 }
+.pendant.target { outline:1px dashed var(--gold); outline-offset:4px }
+.pendant.target .hanger { opacity:.55 }
+.velvet-tools {
+  position:absolute; display:flex; justify-content:space-between; align-items:center;
+  inset:clamp(20px,2.7vw,56px) clamp(20px,2.7vw,56px) auto; pointer-events:none;
+}
+.velvet-tools button { pointer-events:auto; transition:color .25s; text-shadow:0 1px 5px #041a13 }
+.velvet-tools button:hover { color:var(--gold) }
+.velvet-tools svg, .drag-hint svg { width:18px; height:18px; color:var(--gold) }
+.velvet-tools button:hover svg { transform:rotate(-25deg) }
+.drag-hint {
+  position:absolute; bottom:5%; left:50%; transform:translateX(-50%);
+  font-weight:400; font-size:clamp(12px,1vw,18px); letter-spacing:.02em;
+  text-transform:none; pointer-events:none;
+}
+.atelier-copy { width:min(78%,660px); margin:auto; padding-block:clamp(40px,5.5svh,95px) }
+.atelier.in-view .atelier-copy > * { animation:arrive .8s var(--ease) backwards }
+.atelier.in-view #charm-options, .atelier.in-view .atelier-actions { animation-delay:.12s }
+.atelier .eyebrow, .gift-note .eyebrow { color:var(--brass); letter-spacing:.2em }
+.atelier .filigree::after, .gift-note .filigree::after { background:var(--cream) }
+.atelier h2 { font-size:clamp(45px,4.85vw,90px); margin:clamp(16px,3.6svh,45px) 0 clamp(15px,2.6svh,36px) }
+.atelier em,.gift-note em { color:#92632d }
+.atelier-intro { max-width:29em; color:#435449; font-size:clamp(15px,1.17vw,22px); line-height:1.65 }
+#positions {
+  display:grid; grid-template-columns:repeat(3,1fr); position:relative;
+  margin:clamp(22px,4.5svh,65px) auto clamp(21px,3.3svh,52px);
+  border-bottom:1px solid #8e704752;
+}
+#positions button { min-height:44px; color:#635f55; text-transform:uppercase; font-weight:550; font-size:clamp(11px,.83vw,15px); letter-spacing:.15em; transition:color .25s }
+#positions [aria-pressed=true] { color:var(--ink); font-weight:700 }
+#positions::after { content:''; position:absolute; bottom:-1px; width:calc(100% / 3); height:2px; background:var(--brass); transform:translateX(calc(100% * var(--slot))); transition:transform .42s var(--ease) }
+#charm-options { display:grid; grid-template-columns:repeat(6,1fr); gap:clamp(7px,.78vw,17px) }
+#charm-options button { min-width:0; color:#57584b; white-space:nowrap; font-size:clamp(11px,.9vw,16px) }
+#charm-options span {
+  display:grid; place-items:center; border-radius:50%; border:1px solid transparent;
+  aspect-ratio:1; margin-bottom:10px; padding:10%;
+  background:linear-gradient(145deg,#eddfc7,#fffaf0) padding-box; box-shadow:inset 0 0 0 3px #fbf6eb;
+  transition:border-color .3s,background .4s;
+}
+#charm-options img { width:100%; filter:drop-shadow(1px 3px 2px #59340025); transition:transform .38s var(--ease) }
+#charm-options [aria-pressed=true] { color:var(--ink); font-weight:600 }
+#charm-options [aria-pressed=true] span { border-color:#94652a; background:var(--ink) }
+#charm-options button:hover img { transform:scale(1.12) rotate(6deg) }
+.charm-caption { display:grid; align-items:center; text-align:center; color:var(--brass); height:clamp(72px,9svh,110px); font:italic 500 clamp(22px,1.8vw,34px)/1 var(--display) }
+.charm-caption:has(#letter-field:not([hidden])) #charm-meaning { display:none }
+#letter-field { display:flex; gap:13px; align-items:center; justify-content:center }
+#initial {
+  text-align:center; width:42px; height:42px; padding:0; border:1px solid #ac8e62;
+  background:#fff9ee; color:var(--ink); font:italic 600 28px/1 var(--display); outline-color:var(--brass);
+}
+.atelier-actions { display:flex; gap:clamp(19px,2.5vw,48px); align-items:center }
+.atelier-actions .primary, .gift-note .primary { background:var(--ink); color:var(--cream); gap:14px; font-size:clamp(11px,.82vw,15px) }
+.atelier-actions .primary svg,.gift-note .primary svg { width:21px; height:21px; color:var(--gold) }
+.atelier-actions .text-link { gap:14px; font-size:clamp(11px,.82vw,15px) }
+
+/* A printable note with a sealed velvet cover. */
+html:has(.gift-note[open]) { overflow:hidden }
+.gift-note { margin:auto; padding:0; background:var(--cream); color:var(--ink); width:min(94vw,965px); max-height:92svh; max-width:none; border:0; overscroll-behavior:contain }
+.gift-note[open] { display:grid; grid-template-columns:1fr 1fr; animation:arrive .4s var(--ease) }
+.gift-note::backdrop { background:#000e0aca; backdrop-filter:blur(9px) }
+#close-note { position:absolute; top:15px; right:16px; z-index:2 }
+.stationery { display:grid; place-items:center; background:radial-gradient(ellipse at top left,#307350,#0f3629 46%,#041d15); padding:10% }
+.card-print { width:100%; position:relative; overflow:hidden; box-shadow:0 25px 45px -5px #001610a8 }
+#gift-print { display:block; width:100%; height:auto }
+.cover, .cover::before, .cover::after { position:absolute; inset:0; pointer-events:none }
+.cover { display:grid; place-items:center }
+.cover::before, .cover::after {
+  content:''; background:linear-gradient(80deg,#123d30,#21503e,#052119);
+  border-inline:1px solid #cb9b53;
+}
+.cover::before { right:50%; animation:unseal-left .87s .48s var(--ease) both }
+.cover::after { left:50%; background:linear-gradient(75deg,#082a1d,#1c503b,#072b1f); animation:unseal-right .87s .48s var(--ease) both }
+.cover img {
+  z-index:1; width:24%; border-radius:50%; padding:3%; border:3px double var(--gold);
+  background:linear-gradient(150deg,#855521,#53270d); box-shadow:0 8px 18px #0006;
+  animation:lift-seal .55s .18s ease-in both;
+}
+@keyframes lift-seal { to { opacity:0; transform:scale(1.55) rotate(-15deg) } }
+@keyframes unseal-left { to { transform:translateX(-103%) } }
+@keyframes unseal-right { to { transform:translateX(103%) } }
+@media (prefers-reduced-motion:reduce) { .cover { display:none } }
+.note-fields { padding:64px 10% 38px }
+.note-fields .eyebrow { font-size:10px }
+.note-fields h2 { margin:19px 0 24px; font-size:clamp(43px,4vw,58px) }
+.note-names { display:flex; gap:16px; margin-bottom:16px }
+.note-fields label { flex:1; min-width:0; font-size:13px; font-weight:550 }
+.note-fields input, .note-fields textarea {
+  display:block; width:100%; border:1px solid #132e233b; border-radius:0; background:#fffaf1; margin-top:6px;
+  padding:11px; font-size:16px; font-weight:400; outline-color:var(--brass); resize:vertical;
+}
+.gift-note .primary { margin-top:22px; width:100%; cursor:pointer }
+#share-note { margin:10px auto 0 }
+#note-status { font-size:12px; color:#5d6158; margin-top:16px; text-align:center }
+@media (min-width:951px) and (max-width:1170px) {
+  .footer-main nav { font-size:13px; gap:14px; flex-wrap:wrap; justify-content:center; margin:0 14px }
+}
+@media (max-width:1150px) {
+  .hero-actions { gap:18px }
+  .hero-actions .primary { padding-inline:18px; font-size:10px; gap:15px }
+  .atelier-link { font-size:10px; gap:7px; letter-spacing:.09em }
+  .atelier-copy { width:87% }
+  .atelier-actions .primary { padding-inline:20px }
+  .atelier-actions .text-link { gap:10px }
+}
+@media (max-width:920px) {
+  .atelier { grid-template-columns:49% minmax(0,1fr) }
+  .atelier-copy { width:89% }
+  #charm-options button { font-size:10px }
+  #charm-options { gap:6px }
+  .atelier-actions .primary { padding:0 12px; min-height:48px }
+  .atelier-actions .primary, .atelier-actions .text-link { gap:9px; font-size:10px }
+  .atelier-link svg { width:15px }
+  .hero-actions { gap:14px }
+  .hero-actions .primary { font-size:9px; padding:0 13px; gap:8px }
+  .hero-actions .primary svg { width:22px }
+  .atelier-link { font-size:9px }
+}
+@media (max-width:760px), (max-aspect-ratio:9/10) {
+  .atelier { display:block }
+  .velvet { height:clamp(270px,44svh,87vw); max-height:94vw }
+  .atelier-copy { width:min(88%,550px); padding:clamp(25px,3.8svh,44px) 0 }
+  .atelier .eyebrow { font-size:10px; gap:12px }
+  .atelier h2 { margin:13px 0 12px; font-size:clamp(36px,10vw,53px) }
+  .atelier-intro { font-size:14px; line-height:1.5; max-width:32em }
+  #positions { margin:12px auto 16px }
+  #positions button { min-height:39px; font-size:10px }
+  #charm-options button { font-size:clamp(9px,2.55vw,13px) }
+  #charm-options span { margin-bottom:6px; box-shadow:inset 0 0 0 2px #fbf6eb }
+  .charm-caption { height:58px; font-size:21px }
+  .velvet-tools { inset:12px 5.5% auto }
+  .velvet-tools button { font-size:10px; gap:6px }
+  .drag-hint { font-size:12px; bottom:2%; text-shadow:0 1px 5px black }
+  .atelier-actions { gap:24px }
+  .atelier-actions .primary { padding:0 18px; min-height:46px }
+  .hero-actions .primary { min-height:49px; font-size:10px; padding-inline:18px; gap:13px }
+  .atelier-link { font-size:10px }
+}
+@media (max-width:760px) {
+  .gift-note[open] { display:block; width:min(94vw,460px); max-height:95svh }
+  #close-note { color:var(--cream); top:8px; right:8px; background:#061e16b3; border-radius:50% }
+  .stationery { padding:20px }
+  .card-print { width:min(65%,29svh) }
+  .note-fields { padding:22px 6% }
+  .note-fields h2 { margin:0 0 14px; font-size:36px }
+  .note-fields .eyebrow { display:none }
+  .note-fields input, .note-fields textarea { padding:8px; margin-top:4px }
+  .note-names { gap:12px; margin-bottom:10px }
+  .note-fields textarea { height:78px }
+  .gift-note .primary { min-height:46px; margin-top:14px }
+  #note-status { margin-top:10px; font-size:11px }
+}
+@media (min-width:540px) and (max-width:760px), (max-aspect-ratio:9/10) and (min-width:540px) {
+  .velvet { height:min(55svh,78vw) }
+}
+@media (min-width:560px) and (max-height:580px) and (orientation:landscape) {
+  .atelier { display:grid; grid-template-columns:44% minmax(0,1fr); min-height:calc(100svh - var(--bar)) }
+  .velvet { height:auto; max-height:none }
+  .velvet-tools { inset:5px 5% auto }
+  .drag-hint { bottom:0; font-size:10px }
+  .atelier-copy { width:min(90%,440px); padding-block:15px }
+  .atelier h2 { margin:5px 0 0; font-size:34px }
+  .atelier-intro { display:none }
+  #positions { margin:2px auto 10px }
+  #positions button { min-height:32px }
+  #charm-options button { font-size:10px }
+  #charm-options span { margin-bottom:3px }
+  .charm-caption { height:47px; font-size:19px }
+  .atelier-actions .primary { min-height:38px }
+  .atelier-actions .primary, .atelier-actions .text-link { font-size:9px }
+}
+@media (max-width:539px) and (max-height:740px) {
+  .atelier-intro { font-size:13px; line-height:1.4 }
+  .velvet { height:clamp(235px,40svh,84vw) }
+  .atelier-copy { padding-block:15px }
+  .atelier h2 { margin:6px 0 9px }
+  #positions { margin:5px auto 9px }
+  .charm-caption { height:48px }
+}
+@media (max-width:395px), (max-height:630px) and (orientation:landscape) {
+  .hero-actions .primary { padding-inline:12px; font-size:9px; min-height:44px; gap:10px }
+  .hero-actions { gap:14px }
+  .atelier-link { font-size:9px; gap:6px }
+}
+@media (max-width:345px) {
+  .atelier-link { font-size:8px; gap:4px }
+  .hero-actions { gap:10px }
+  .hero-actions .primary { padding-inline:10px; gap:6px }
+  .atelier-actions { gap:18px }
+  .atelier-actions .primary { padding-inline:11px }
+  .atelier-actions .text-link { gap:5px }
+}

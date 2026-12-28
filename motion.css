@@ -1,0 +1,217 @@
+/* The shop seal is drawn over the first image while it decodes. */
+#opening {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  background: radial-gradient(ellipse at 50% 44%, #113e2e, #062319 46%, #03150f 94%);
+  animation: safety-fade .38s 2.6s both;
+  cursor: pointer;
+}
+@keyframes safety-fade { 0% { opacity: 1 } 100% { opacity: 0; visibility: hidden } }
+#opening.leaving { animation: unveil .65s var(--ease) forwards; pointer-events: none }
+@keyframes unveil {
+  0% { opacity: 1 }
+  90%, 100% { opacity: 0; transform: scale(1.14); visibility: hidden }
+}
+.seal { text-align: center; width: fit-content; display: grid; justify-items: center; align-content: center }
+.medallion { width: clamp(130px,20vh,210px); height: auto; margin-bottom: 26px; filter: drop-shadow(0 0 12px #ecc67933) }
+.bloom path { stroke-dasharray: 1; animation: trace .93s var(--ease) both }
+.bloom path:nth-child(2) { animation-delay: .13s }
+.bloom path:nth-child(3) { animation-delay: .24s }
+.bloom path:nth-child(4) { animation-delay: .3s }
+@keyframes trace { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+.orbit { animation: orbit 2.2s cubic-bezier(.18,.71,.26,1) both }
+@keyframes orbit { from { transform: rotate(-155deg) scale(.77); opacity: 0 } to { transform: rotate(27deg); opacity: 1 } }
+.seal span { text-transform: uppercase; font: 500 clamp(40px,4vw,72px)/1 var(--display); letter-spacing: .12em; padding-left: .12em; animation: arrive .8s .1s var(--ease) both }
+.seal small { text-transform: uppercase; letter-spacing: .65em; font-size: clamp(10px,1vw,16px); padding-left: .65em; margin-top: 12px; animation: arrive .75s .22s var(--ease) both }
+.skip-intro { position: absolute; display: flex; gap: 12px; align-items: center; bottom: max(4.5vh,26px); right: var(--edge); color: #faf4ddcc; letter-spacing: .19em; text-transform: uppercase; font-size: 10px; animation: arrive .65s .18s var(--ease) both }
+.skip-intro svg { width: 26px }
+#replay { display: inline-flex; align-items: center; gap: 9px }
+#replay svg { color: var(--gold); width: 12px; height: 15px }
+.navigation { gap: clamp(16px,2vw,55px) }
+.studio-link svg { color: var(--gold); width: 11px; height: 16px; animation: twinkle 3.2s ease-in-out infinite }
+@keyframes twinkle { 50% { filter: drop-shadow(0 0 4px #ffcf73); transform: scale(.7) rotate(90deg) } }
+@media (min-width:951px) and (max-width: 1130px) {
+  .navigation { gap: 1.6vw; font-size: 13px }
+  .nav-item { gap: 4px }
+}
+
+/* A changing light across the collection, with manual or timed slide changes. */
+.aura {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: clamp(230px,28vw,540px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side,#ffda8940,transparent);
+  opacity: 0;
+  transition: opacity .6s;
+  mix-blend-mode: screen;
+}
+.spark {
+  position: absolute;
+  color: #ffedbf;
+  filter: drop-shadow(0 0 5px #ffd673);
+  width: var(--size);
+  height: auto;
+  aspect-ratio: 3/4;
+  pointer-events: none;
+  translate: -50% -50%;
+  animation: spark .75s ease-out both;
+}
+@keyframes spark {
+  from { opacity: 0; transform: scale(.36) }
+  20% { opacity: .95 }
+  to { opacity: 0; transform: translate(var(--dx),var(--dy)) rotate(100deg) scale(.6) }
+}
+#autoplay { display: grid; place-items: center; color: var(--gold); width: 40px; height: 44px; margin-inline-start: 3px }
+#autoplay svg { width: 32px; height: 32px; stroke-width: 1.3; transition: transform .3s }
+#autoplay:hover svg { transform: scale(1.13) }
+#autoplay .pause { stroke-width: 2 }
+#autoplay .play { fill: currentColor; stroke: none }
+#autoplay.stopped .pause, #autoplay:not(.stopped) .play { display: none }
+.timer { stroke-dasharray: 1; stroke-dashoffset: 1 }
+#autoplay.playing .timer { animation: trace 9s linear both }
+#autoplay.held .timer { animation-play-state: paused }
+#masthead::after { content: ''; position: absolute; bottom: -1px; inset-inline: 0; height: 2px; background: var(--gold); transform: scaleX(var(--read,0)); transform-origin: left }
+.hero-copy.enter > * { animation-fill-mode: backwards }
+.hero-copy.enter h1 { animation: none }
+.hero-copy.enter h1 > * { animation: letter-rise .85s var(--ease) backwards }
+.hero-copy.enter h1 em {
+  background: linear-gradient(105deg,var(--gold) 25%,#ffedb7 42%,#ffffeb 49%,var(--gold) 64%);
+  background-size: 260% 100%;
+  background-position: right center;
+  background-clip: text;
+  color: transparent;
+  padding: .23em .12em .3em .09em;
+  margin-inline: -.09em -.02em;
+  margin-bottom: -.3em;
+  animation: letter-rise .98s .09s var(--ease) backwards, gleam 1.85s .6s var(--ease) forwards;
+}
+.hero-copy.enter h1 em#line-two { margin-top: -.096em }
+.hero[data-index="0"] .hero-copy.enter h1 em#line-two { margin-top: -.004em }
+@keyframes letter-rise {
+  from { transform: translateY(30px); opacity: 0; filter: blur(7px) }
+  to { transform: translateY(0); opacity: 1; filter: blur(0) }
+}
+@keyframes gleam { to { background-position: left center } }
+.hero-base.welcome, #masthead.welcome .bar { animation: arrive .9s var(--ease) backwards }
+.scene.active .pin svg { transition: transform .5s var(--ease) }
+.pin:hover svg { transform: rotate(90deg) }
+.scene.active .pin { animation: unfold .65s .38s var(--ease) backwards }
+.scene.active .pin:last-child { animation-delay: .54s }
+@keyframes unfold { from { opacity:0; transform: scale(.15) } }
+.product-card { animation: none }
+.product-image { position: relative }
+.product-image::after { content: ''; position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at var(--glow-x,50%) var(--glow-y,50%), #fffae598, transparent 50%); mix-blend-mode: soft-light; transition: opacity .5s }
+.product-link:hover .product-image::after { opacity: 1 }
+.grid.revealed .product-card { animation: arrive .65s var(--ease) backwards; animation-delay: var(--wait,0s) }
+.save[aria-pressed=true] svg { animation: heartbeat .55s var(--ease) }
+@keyframes heartbeat { 0% { transform: scale(.7) } 40% { transform: scale(1.34) } 68% { transform: scale(.92) } }
+.drawer[open] .row { animation: arrive .42s var(--ease) backwards }
+.drawer[open] .row:nth-child(2) { animation-delay: 40ms }
+.drawer[open] .row:nth-child(3) { animation-delay: 80ms }
+.drawer[open] .row:nth-child(n+4) { animation-delay: 120ms }
+@media (max-width:760px), (max-aspect-ratio:10/11) {
+  .pager { gap: 7px }
+  #autoplay { margin: 0; width: 34px; height: 39px }
+  #autoplay svg { width: 27px; height: 27px }
+  .count { display: none }
+}
+@media (max-width:345px) {
+  .pager { gap: 4px }
+  .shop-look { padding-inline: 10px }
+}
+
+/* Ring Studio */
+.studio {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  grid-template-rows: auto auto;
+  align-content: center;
+  min-height: min(calc(100svh - var(--bar)),85vw);
+  padding: clamp(40px,6svh,115px) var(--indent);
+  color: var(--cream);
+  background: radial-gradient(ellipse at 73% 41%,#21523d,#123826 27%,#08291e 53%,#041a13 93%);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #f8d79035;
+}
+.studio-copy { align-self: end }
+.studio h2 { margin-block: 24px }
+.studio h2 em { color: var(--gold) }
+.studio-copy p:last-child { color: #fff9ecc9; font-weight: 350; font-size: clamp(15px,1.12vw,21px); line-height: 1.7; max-width: 25em }
+.palette { margin-top: clamp(8px,1.05vw,24px); align-self: start }
+.swatches { display: flex; gap: 12px; margin-block: 20px; width: min(100%, 29vw); min-width: 330px }
+.swatches button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 11px; flex: 1; min-width: 0; font-size: clamp(13px,.97vw,18px); padding: 5px 0; color: #fff8e5b3; transition: color .4s }
+.swatches button[aria-pressed="true"] { color: var(--gold) }
+.swatches i { display: block; width: clamp(28px,2.35vw,50px); aspect-ratio: 1; border-radius: 50%; position: relative; box-shadow: inset 0 0 0 1px #fff3,0 3px 8px #0003; transition: transform .55s var(--ease) }
+.swatches i::before { content: ''; position: absolute; inset: -5px; border-radius: inherit; border: 1px solid var(--gold); opacity: 0; transform: scale(.76); transition: opacity .45s, transform .5s var(--ease) }
+.swatches [aria-pressed=true] i::before { opacity: 1; transform: scale(1) }
+.swatches button:hover i { transform: scale(1.08) rotate(24deg) }
+[data-gem] i {
+  background: radial-gradient(circle at 27% 27%,white, transparent 14%), conic-gradient(from -18deg, var(--low) 40deg, var(--mid) 41deg 80deg, var(--high) 81deg 120deg,var(--low) 121deg 160deg,var(--high) 161deg 200deg,var(--mid) 201deg 240deg, var(--low) 241deg 280deg,var(--high) 281deg 320deg,var(--mid) 321deg);
+}
+[data-gem] i::after { content: ''; position: absolute; inset: 18%; clip-path: polygon(33% 0,70% 0,100% 31%,100% 73%,68% 100%,28% 100%,0 70%,0 29%); background: linear-gradient(128deg,var(--high),var(--low) 58%,var(--mid) 59%); opacity:.9 }
+[data-gem=emerald] { --low:#015643; --mid:#03a979; --high:#93ffcc }
+[data-gem=ruby] { --low:#7c041d; --mid:#ee0330; --high:#ff95a2 }
+[data-gem=diamond] { --low:#7f90ac; --mid:#d1def0; --high:#fff }
+[data-metal] i { background: linear-gradient(130deg,var(--dark-gold),var(--light-gold) 32%,var(--dark-gold) 63%,var(--light-gold)) }
+[data-metal=yellow] { --dark-gold:#ab7320; --light-gold:#ffedb1 }
+[data-metal=rose] { --dark-gold:#b46952; --light-gold:#ffdac6 }
+[data-metal=white] { --dark-gold:#9e9a93; --light-gold:#fffdf6 }
+.palette .primary { margin-top: clamp(26px,2.6vw,51px); font-size: clamp(10px,.8vw,15px) }
+.showcase { position: relative; grid-area: 1/2/3; align-self: center; display: grid; place-items: center; isolation: isolate }
+.model, .engraving { width: min(95%,40vw,max(365px,61svh)) }
+.model { position: relative; aspect-ratio: 1; z-index: 1 }
+#ring, .still { width: 100%; height: auto; position: absolute; inset: 0; user-select: none }
+#ring { touch-action: pan-y pinch-zoom; cursor: grab }
+#ring:active { cursor: grabbing }
+.plinth { width: 68%; aspect-ratio: 4.85; position: absolute; bottom: 12%; z-index: -1; background: radial-gradient(ellipse,#000c,transparent 63%); filter: blur(12px) }
+.engraving { position: absolute; aspect-ratio: 1; border: 1px solid #eecf8445; border-radius: 50%; top:0 }
+.engraving::after { content:''; position:absolute; inset:-3%; border: 1px dashed #fff5c522; border-radius:50% }
+.engraving svg { position: absolute; width: 19px; height: 23px; top: 20%; left: 10%; translate:-50% -50%; color:var(--gold); filter:drop-shadow(0 0 9px #efc76d88) }
+.engraving svg:last-child { left: 90%; top:80% }
+.turn { margin-top: 34px; display: flex; align-items: center; gap: 30px }
+.turn span { color: #fff5da; font-size: clamp(10px,.78vw,14px); text-transform: uppercase; letter-spacing: .22em }
+.turn .round { width: 40px; height: 40px }
+.turn svg { width: 21px }
+.studio.revealed .engraving { animation: revolve 38s linear infinite }
+@keyframes revolve { to { transform:rotate(360deg) } }
+.studio.revealed .swatches, .studio.revealed .studio-copy { animation: arrive .9s var(--ease) backwards }
+.studio.revealed .swatches { animation-delay:.12s }
+.studio.revealed .swatches + .swatches { animation-delay:.24s }
+@media (max-width:960px) {
+  .studio { grid-template-columns: 47% 53% }
+  .swatches { width:100%; min-width:0; gap:4px }
+  .swatches button { font-size: 12px }
+  .studio h2 { font-size: clamp(37px,5vw,50px) }
+  .palette .primary { padding-inline:16px; gap:14px }
+}
+@media (max-width:760px) {
+  .studio { display: flex; flex-direction: column; text-align: center; background:radial-gradient(ellipse at 50% 35%,#1e523a, #0a3022 40%,#041a13 92%); padding: clamp(27px,4svh,52px) var(--indent) }
+  .studio-copy, .palette { align-self: center; margin:0 }
+  .studio .eyebrow { justify-content:center }
+  .studio .filigree { display:none }
+  .studio h2 { margin: 12px 0; font-size: 43px }
+  .studio-copy p:last-child { font-size: 14px; max-width: 24em }
+  .showcase { margin: 22px 0 0; width:100% }
+  .model,.engraving { width: min(74vw,35svh) }
+  .plinth { bottom:16% }
+  .turn { margin-top: 15px; gap:19px }
+  .turn .round { width:36px; height:36px }
+  .swatches { width:min(86vw,390px); margin-block:14px }
+  .swatches i { width:24px }
+  .palette .primary { margin:20px auto 0; min-height:48px; padding-inline:24px }
+}
+@media (prefers-reduced-motion: reduce) {
+  #opening, #replay, .aura, #autoplay { display:none }
+  .hero-copy.enter h1 em { background:none; color:var(--gold) }
+}
+@media (forced-colors:active) {
+  .hero-copy.enter h1 em { color:CanvasText }
+}

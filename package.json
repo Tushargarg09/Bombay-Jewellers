@@ -1,0 +1,19 @@
+{
+  "name": "bombay-jewellers",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build.mjs",
+    "preview": "vite dist",
+    "test": "node scripts/check.mjs && node scripts/gallery-check.mjs && node scripts/atelier-check.mjs && node scripts/motion-check.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@playwright/test": "^1.66.1",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.6"
+  }
+}
