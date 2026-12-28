@@ -65,6 +65,29 @@ function saveSet(key, set) {
 const bag = readSet('bag')
 const wishlist = readSet('wishlist')
 
+function syncBadges() {
+  const bagBadge = document.getElementById('nav-bag-badge')
+  const wishBadge = document.getElementById('nav-wish-badge')
+  if (bagBadge) {
+    bagBadge.textContent = bag.size ? String(bag.size) : ''
+    bagBadge.hidden = bag.size === 0
+  }
+  if (wishBadge) {
+    wishBadge.textContent = wishlist.size ? String(wishlist.size) : ''
+    wishBadge.hidden = wishlist.size === 0
+  }
+}
+
+syncBadges()
+
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('.dropdown > .nav-item')
+  document.querySelectorAll('.dropdown > .nav-item').forEach(btn => {
+    const open = btn === trigger && btn.getAttribute('aria-expanded') !== 'true'
+    btn.setAttribute('aria-expanded', String(open))
+  })
+})
+
 const related = pieces.filter(item => item.group === piece.group && item.id !== piece.id)
 
 const root = document.getElementById('piece-root')
@@ -146,6 +169,7 @@ bagBtn.addEventListener('click', () => {
     bagBtn.textContent = 'Added to bag'
   }
   saveSet('bag', bag)
+  syncBadges()
 })
 
 const wishBtn = document.getElementById('piece-wish')
@@ -158,4 +182,5 @@ wishBtn.addEventListener('click', () => {
     wishBtn.textContent = 'Saved in wishlist'
   }
   saveSet('wishlist', wishlist)
+  syncBadges()
 })
