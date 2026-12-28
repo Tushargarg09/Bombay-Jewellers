@@ -178,7 +178,7 @@
     window.scrollTo({ top:0, behavior:'instant' })
     startIntro()
   })
-  if (location.hash || reduce.matches) finishIntro(true)
+  if (reduce.matches) finishIntro(true)
   else startIntro()
 
   function changeSlide(step) {
@@ -381,6 +381,7 @@
       </div>
       <p class="label">${piece.edit.title}</p><h3>${piece.name}</h3><p>${piece.description}</p>
       <div class="detail-meta"><span>${piece.edit.metal} · ${piece.edit.gems}</span><span>Price on request</span></div>
+      <a class="secondary" href="./piece.html?id=${piece.id}" target="_blank" rel="noopener">Open in new page ${icon('up-right')}</a>
       ${piece.type === 'necklace' ? `<button class="secondary" data-wear="${piece.id}">See on model ${icon('up-right')}</button>` : ''}
       ${piece.type === 'bracelet' ? `<a class="secondary" href="#charms">Design a charm bracelet ${icon('up-right')}</a>` : ''}
       <button class="secondary" data-catalogue="${piece.group}">Explore the edit</button>`
